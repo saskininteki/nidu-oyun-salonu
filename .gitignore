@@ -1,0 +1,36 @@
+# Bağımlılıklar ve derleme çıktıları (npm install / npm run build yeniden üretir)
+node_modules/
+dist/
+dist-poki/
+.vite/
+
+# Cloudflare yerel deneme durumu ve gizli değişkenler
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# Büyük ham dosyalar (depoya girmez; bu bilgisayarda kalır)
+# küçültülmemiş orijinal VRM'ler (~70 MB)
+kaynak-modeller/
+# AI Studio ham ses/müzik kayıtları
+voice-src/
+
+# Python ve sistem artıkları
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Herkese açık depoya girmeyenler (bu bilgisayarda kalır) ---
+# Karakter modelleri: NiDu karakterleri kullanıcıya aittir (izinsiz kullanım yasak)
+public/models/*.vrm
+# Mixamo animasyonları: lisansı ham dosyaların tek başına paylaşılmasına izin vermez
+public/animations/*.fbx
+# İç devir/yayın notları (kişisel bilgi ve bilgisayar yolları içerir; ChatGPT/Gemini ile yerelde paylaşılır)
+CLAUDE-DEVIR.md
+PROJE-OZETI.md
+YAYIN-BILGISI.txt
+CLAUDE-SON-KONTROL.txt

@@ -1,0 +1,22 @@
+// Cloudflare Worker ayarı: oyun dosyaları (dist) + çevrimiçi oda sunucusu (worker/index.js).
+// Yayın: npm run deploy  (önce "npx wrangler login" ile bir kez giriş yapılır)
+// Yerel deneme: npm run build && npx wrangler dev  →  http://127.0.0.1:8787/futbol.html
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nidu",
+  "main": "worker/index.js",
+  "routes": [{ "pattern": "nidu.nilduru.com.tr", "custom_domain": true }],
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // yalnız oda bağlantıları Worker koduna gider; oyun dosyaları doğrudan sunulur
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+  },
+  // Ücretsiz planda kullanılabilen SQLite tabanlı Durable Object
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

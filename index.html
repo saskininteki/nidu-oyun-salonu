@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NiDu Oyun Salonu</title>
+  <meta name="description" content="NiDu Oyun Salonu: NiDu karakterleriyle tarayıcıda oynanan 3B oyunlar: langırt ve pinbol.">
+  <meta name="theme-color" content="#0d0820">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NiDu">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+JP:wght@500;700;800&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <style>
+    :root { --bg: #120b2c; --ink: #fff7fd; --muted: #c9bfe6; --card: rgba(30, 18, 70, .85); --line: rgba(255,255,255,.14); font-family: 'Baloo 2', 'Noto Sans KR', 'Noto Sans JP', 'Trebuchet MS', system-ui, sans-serif; color: var(--ink); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: radial-gradient(circle at 50% 20%, #4b2a8a, var(--bg) 70%) fixed; display: flex; flex-direction: column; align-items: center; padding: 32px 16px 40px; min-height: 100vh; }
+    h1 { font-size: clamp(34px, 7vw, 60px); margin: 0; text-align: center; line-height: 1.05; }
+    h1 .a { color: #ff6ad5; text-shadow: 0 0 20px rgba(255,106,213,.6); }
+    h1 .b { color: #5ee7ff; text-shadow: 0 0 20px rgba(94,231,255,.6); }
+    .faces { display: flex; justify-content: center; margin: 18px 0 26px; }
+    .faces img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid #fff; margin: 0 -8px; object-fit: cover; box-shadow: 0 6px 18px rgba(0,0,0,.4); background: #eee; }
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; width: min(760px, 100%); }
+    a.game { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; transition: transform .15s, box-shadow .15s; }
+    a.game:hover, a.game:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,.4); outline: none; }
+    .game .ico { font-size: 56px; line-height: 1; }
+    .game h2 { margin: 8px 0 4px; font-size: 30px; }
+    .game p { margin: 0; color: var(--muted); font-size: 16px; }
+    .game .go { display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 14px; font-weight: 800; background: linear-gradient(90deg, #ff6ad5, #b46bff); }
+    .langs { align-self: flex-end; display: flex; gap: 6px; margin-bottom: 8px; }
+    .langs button { font: inherit; color: var(--ink); border: 1px solid var(--line); background: rgba(255,255,255,.06); border-radius: 10px; padding: 3px 10px; font-weight: 700; cursor: pointer; }
+    .langs button.on { border-color: #ffd166; background: rgba(255,209,102,.18); }
+    .game.main { border-color: #ffd166; }
+    .game.main .go { background: linear-gradient(90deg, #ffd166, #ff8a5c); color: #3a1a00; }
+    .install { margin-top: 18px; padding: 14px 26px; border-radius: 999px; border: 2px solid #5ee7ff; background: rgba(94,231,255,.14); color: #fff; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .rights-notice { max-width: 760px; margin: 24px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+    .rights-notice p { margin: 0 0 5px; }
+    .rights-notice a { color: #5ee7ff; }
+  </style>
+</head>
+<body data-title-key="home.title">
+  <div class="langs" id="langs"></div>
+  <h1><span class="a">NiDu</span><br><span class="b" data-i18n="home.sub">Oyun Salonu</span></h1>
+  <div class="faces">
+    <img src="portraits/duni.jpg" alt="Duni"><img src="portraits/minolya.jpg" alt="Minolya"><img src="portraits/neal24.jpg" alt="Neal"><img src="portraits/duni19.jpg" alt="Duni 19">
+  </div>
+  <div class="games">
+    <a class="game main" href="futbol.html">
+      <div class="ico">⚽</div>
+      <h2 data-i18n="home.foos">NiDu Langırt</h2>
+      <p data-i18n="home.foosText">2'ye 2 masa futbolu. 1, 2 ya da 4 kişi; eksik oyuncuları yapay zekâ oynar. Gol olunca karakterler sevinir!</p>
+      <span class="go" data-i18n="home.play">Oyna ▶</span>
+    </a>
+    <a class="game" href="pinball.html">
+      <div class="ico">🎯</div>
+      <h2 data-i18n="home.pin">NiDu Pinbol</h2>
+      <p data-i18n="home.pinText">Paletlerle topu yukarıda tut, yıldızları yak. 1, 2 ya da 4 kişi sırayla.</p>
+      <span class="go" data-i18n="home.play">Oyna ▶</span>
+    </a>
+  </div>
+  <button id="installBtn" class="install" hidden data-i18n="home.install">📲 Ana ekrana ekle</button>
+  <footer class="rights-notice"><p data-i18n="legal.notice">© NiDu. Karakterlerin izinsiz kullanımı yasaktır. Tüm hakları saklıdır.</p><a href="./karakter-kullanim-kosullari.html" target="_blank" rel="noopener" data-i18n="legal.details">Karakter kullanım koşulları</a></footer>
+  <script type="module">
+    import { applyI18n, langButtons, t } from './src/i18n.js';
+    import { registerPwa, installButton } from './src/pwa.js';
+    registerPwa();
+    installButton(document.querySelector('#installBtn'), t('home.installIos'));
+    langButtons(document.querySelector('#langs'));
+    applyI18n();
+  </script>
+</body>
+</html>

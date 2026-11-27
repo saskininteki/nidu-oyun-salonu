@@ -1,0 +1,22 @@
+{
+  "name": "nidu-oyun-salonu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5190",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5190",
+    "deploy": "npm run build && wrangler deploy",
+    "build:poki": "vite build --mode poki"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.3.3",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7",
+    "wrangler": "^4.168.0"
+  },
+  "description": "NiDu Arcade: 3D table football (foosball) and pinball with original VRoid characters, in the browser (Three.js, Cloudflare Workers)."
+}

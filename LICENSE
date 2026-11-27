@@ -1,0 +1,13 @@
+Copyright (c) 2026 NiDu. All rights reserved.
+
+This repository is published so that people can see how the NiDu games are made.
+No license is granted to copy, modify, distribute, publish or sell this code or any part of it
+without prior written permission from the copyright holder.
+
+The NiDu characters (Duni, Minolya, Neal, Duni 19) — their names, designs, 3D models, portraits
+and voices — are original works of NiDu. All rights reserved. They may not be used outside the
+NiDu games without written permission.
+
+Third-party components keep their own licenses (for example three.js, @pixiv/three-vrm and Vite
+under the MIT License). Animations from Adobe Mixamo are used under Mixamo's terms and are not
+included in this repository.

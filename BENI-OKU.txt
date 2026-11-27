@@ -1,0 +1,46 @@
+NIDU LANGIRT — GÜNCEL SÜRÜM
+26 Kasım 2026
+
+OYUNU AÇMAK
+OYUNU-AC.cmd dosyasına çift tıkla. Oyun tarayıcıda açılır.
+Açılan küçük sunucu penceresi oyun boyunca açık kalmalı.
+Bu bilgisayardaki mevcut Python kullanılır; npm kurulumu gerekmez.
+Bu başlatıcı yalnız bu bilgisayardan erişilen yerel bir sunucu açar.
+
+NELER VAR
+- NiDu Langırt (masa futbolu): 1'e 1 ya da 2'ye 2; 1, 2 ya da 4 kişi. Eksik oyuncuları yapay zekâ oynar.
+- Dört karakter: Duni, Minolya, Neal, Duni 19. Elleriyle çubukların tutacaklarını tutarlar.
+- Hızlı Oyna, "Birlikte öğrenelim" (3 adımlı öğretici), ayrıntılı maç ayarları.
+- İki dil: Türkçe ve İngilizce (menünün üstündeki 🇹🇷 / 🇬🇧 düğmeleri).
+- Karakterler konuşur (Gemini ile üretilmiş sesler): maç başında, golde, gol yiyince,
+  kurtarışta, maç sonunda. Seçilen dilde konuşurlar.
+- Gol, kazanma ve kaybetme sesleri; seyirci coşkusu, alkış, düdük.
+- Oyun salonu ortamı; masa ve karakterler ışıkla öne çıkar.
+- Pinbol (yalnız Türkçe).
+
+KONTROLLER (Usta, tek kişi)
+Ön çubuklar:  A / D kaydır · W vur (basılı tut = fırfır) · S kaldır
+Arka çubuklar: ← / → kaydır · ↑ vur (basılı tut = fırfır) · ↓ kaldır
+Kolay kontrol: yalnız kaydırırsın, vuruş kendiliğinden.
+B: yeni top · Esc: duraklat
+Tablette: etiketli alanda kaydır, Vur ve Kaldır düğmeleri.
+
+KARAKTER SESLERİ
+Duni = Leda · Minolya = Zephyr · Neal = Laomedeia · Duni 19 = Sola (şirin ses)
+
+DOSYALAR
+PROJE-OZETI.md: Projenin tamamının güncel özeti (ChatGPT ve Gemini'ye fikir sormak için).
+CLAUDE-DEVIR.md: Claude ↔ ChatGPT değişiklik notları.
+dist/: Hazır, oynanabilir sürüm.
+src/, public/, HTML dosyaları: Düzenlenebilir kaynak proje.
+tests/integration.js: Tarayıcı işlev kontrolleri (41 kontrol, hepsi geçiyor).
+
+GELİŞTİRME
+Kaynak klasöründe npm install, ardından npm run dev.
+Test: geliştirme sunucusunda /futbol.html?integration
+Üretim: npm run build.
+Yayın yapılmadı; bu dosyalar yerel kullanım içindir.
+
+27 Kasım kontrolü: 41 tarayıcı ve 4 açılış testi geçti. Son değişiklikler CLAUDE-DEVIR.md başında.
+
+İNTERNETTEN OYNA: https://nidu.nilduru.com.tr/ — Bilgisayarının açık kalması gerekmez. Yayın ayrıntıları YAYIN-BILGISI.txt.

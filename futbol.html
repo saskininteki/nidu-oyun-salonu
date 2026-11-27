@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NiDu Langırt</title>
+  <meta name="description" content="NiDu Langırt: NiDu karakterleriyle masa futbolu. 1, 2 ya da 4 kişi; eksik oyuncuları yapay zekâ oynar.">
+  <meta name="theme-color" content="#0d0820">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NiDu">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+JP:wght@500;700;800&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+</head>
+<body data-title-key="doc.title">
+  <canvas id="c"></canvas>
+
+  <div id="fhud" class="hidden">
+    <div id="board">
+      <div class="side t0"><div class="faces" id="faces0"></div><span class="tn" data-i18n="team0">Pembe</span></div>
+      <div class="score"><b id="s0">0</b><span>:</span><b id="s1">0</b></div>
+      <div class="side t1"><span class="tn" data-i18n="team1">Mavi</span><div class="faces" id="faces1"></div></div>
+    </div>
+    <div id="cupBadge" class="hidden"></div>
+    <div id="ballBadge" class="hidden"></div>
+    <div class="hud-btns">
+      <button id="musicBtn" data-i18n-aria="hud.music" aria-label="Müziği aç/kapat">🎵</button>
+      <button id="mute" data-i18n-aria="hud.mute" aria-label="Sesi aç/kapat">🔊</button>
+      <button id="serveBtn" data-i18n-aria="hud.serve" data-i18n-title="hud.serve" aria-label="Topu gönder (B)" title="Topu gönder (B)">⚽</button>
+      <button id="pauseBtn" data-i18n-aria="hud.pause" aria-label="Duraklat">⏸</button>
+    </div>
+    <div id="legend"></div>
+  </div>
+
+  <section id="lesson" class="hidden" data-i18n-aria="lesson.aria" aria-label="Birlikte öğrenelim">
+    <span id="lessonStep"></span><h2 id="lessonTitle"></h2>
+    <p id="lessonHint"></p><p id="lessonFeedback" role="status" aria-live="polite"></p>
+    <button id="lessonNext" data-i18n="lesson.next">Sonraki adım →</button>
+    <button id="lessonSkip" class="ghost" data-i18n="lesson.skip">Öğreticiden çık</button>
+  </section>
+  <div id="msg"></div>
+  <div id="rotate" data-i18n="rotate">📱↻ Daha rahat oynamak için telefonu yan çevir</div>
+
+  <div id="ftouch" class="hidden"></div>
+
+  <div id="menu" class="overlay">
+    <div class="card wide">
+      <div class="menu-top">
+        <a class="back" href="./" data-i18n="menu.back">← Oyunlar</a>
+        <div class="langs" id="langs" data-i18n-aria="menu.language" role="group"></div>
+      </div>
+      <h1><span class="t1">NiDu</span> <span class="t2">Langırt</span></h1>
+      <div id="loadWrap"><div class="bar"><div id="loadBar"></div></div><span id="loadText" data-i18n="menu.loading">Karakterler yükleniyor…</span></div>
+
+      <section class="quick-play">
+        <p class="intro" data-i18n="menu.intro">Karakterini seç, sahaya çık!</p>
+        <div id="quickChars" class="pics" data-i18n-aria="menu.pick" aria-label="Karakterini seç"></div>
+        <div class="quick-btns">
+          <button id="quickBtn" class="big" data-i18n="menu.quick">Hızlı Oyna ⚽</button>
+          <button id="cupBtn" class="big cup" data-i18n="menu.cup">4'lü Turnuva 🏆</button>
+        </div>
+        <p id="trophyNote" class="hidden"></p>
+        <p class="note" data-i18n="menu.quickNote">Tek kişi · kolay rakip · 3 gol</p>
+        <div class="seg kick-pref" role="group" data-i18n-aria="menu.kickMode" aria-label="Vuruş">
+          <button data-autokick="1" data-i18n="menu.kickAuto">Otomatik vuruş 🤖</button>
+          <button data-autokick="0" data-i18n="menu.kickManual">Ben vururum ↑↓</button>
+        </div>
+        <button id="learnBtn" class="ghost" data-i18n="menu.learn">Birlikte öğrenelim · 3 kısa adım</button>
+      </section>
+      <details id="online" class="advanced online">
+        <summary data-i18n="net.title">🌐 Çevrimiçi oyna · arkadaşını davet et</summary>
+        <div id="netStart">
+          <p class="note" data-i18n="net.intro">Bir oda kur, çıkan kodu ya da bağlantıyı arkadaşına gönder.</p>
+          <div class="seg">
+            <button data-room="2" data-i18n="net.create2">Oda kur · 2 kişi</button>
+            <button data-room="4" data-i18n="net.create4">Oda kur · 4 kişi</button>
+          </div>
+          <div class="join-row">
+            <input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="KOD" aria-label="KOD">
+            <button id="joinBtn" data-i18n="net.join">Katıl</button>
+          </div>
+        </div>
+        <div id="lobby" class="hidden">
+          <p class="room-label" data-i18n="net.yourCode">Oda kodu</p>
+          <div id="roomCode" class="room-code">-----</div>
+          <button id="copyLink" class="ghost" data-i18n="net.copy">Bağlantıyı kopyala 🔗</button>
+          <ul id="lobbyList" class="lobby-list"></ul>
+          <button id="roomStart" class="big hidden" data-i18n="net.start">Maçı başlat ⚽</button>
+          <button id="roomLeave" class="ghost" data-i18n="net.leave">Odadan çık</button>
+        </div>
+        <p id="netStatus" class="note" role="status"></p>
+      </details>
+      <details id="advanced" class="advanced">
+      <summary data-i18n="menu.advanced">Diğer ayarlar · arkadaşlarınla oyna</summary>
+      <h2 data-i18n="menu.howMany">Kaç kişi oynayacak?</h2>
+      <div class="seg">
+        <button data-count="1" data-i18n="menu.players" data-i18n-n="1">1 kişi</button>
+        <button data-count="2" data-i18n="menu.players" data-i18n-n="2">2 kişi</button>
+        <button data-count="4" data-i18n="menu.players" data-i18n-n="4">4 kişi</button>
+      </div>
+      <h2 data-i18n="menu.format">Maç türü</h2>
+      <div class="seg">
+        <button data-format="1v1"><span data-i18n="menu.1v1">1'e 1</span> <small data-i18n="menu.1v1.small">her takımda bir kişi</small></button>
+        <button data-format="2v2"><span data-i18n="menu.2v2">2'ye 2</span> <small data-i18n="menu.2v2.small">her takımda iki kişi</small></button>
+      </div>
+      <h2 data-i18n="menu.control">Kontrol</h2>
+      <div class="seg">
+        <button data-control="normal"><span data-i18n="menu.ctrlNormal">Usta</span> <small data-i18n="menu.ctrlNormal.small">kaydır, vur, fırfır, kaldır</small></button>
+        <button data-control="akilli"><span data-i18n="menu.ctrlSmart">Akıllı</span> <small data-i18n="menu.ctrlSmart.small">tek el · odak topu izler, sen vurursun</small></button>
+        <button data-control="kolay"><span data-i18n="menu.ctrlEasy">Kolay</span> <small data-i18n="menu.ctrlEasy.small">sen kaydır, vuruş kendiliğinden</small></button>
+      </div>
+      <p class="note" id="countNote"></p>
+
+      <div class="teams">
+        <div class="team t0"><h3 data-i18n="team0.full">Pembe takım</h3><div id="seats0"></div></div>
+        <div class="team t1"><h3 data-i18n="team1.full">Mavi takım</h3><div id="seats1"></div></div>
+      </div>
+
+      <div class="opts">
+        <div><h2 data-i18n="menu.goals">Kaç golde biter?</h2>
+          <div class="seg"><button data-goals="3">3</button><button data-goals="5">5</button><button data-goals="7">7</button></div></div>
+        <div><h2 data-i18n="menu.ai">Yapay zekâ</h2>
+          <div class="seg"><button data-ai="kolay" data-i18n="menu.aiEasy">Kolay</button><button data-ai="orta" data-i18n="menu.aiMid">Orta</button><button data-ai="zor" data-i18n="menu.aiHard">Zor</button></div></div>
+      </div>
+
+      <h2 data-i18n="menu.funBalls">Sürpriz toplar</h2>
+      <div class="seg">
+        <button data-funballs="0" data-i18n="menu.off">Kapalı</button>
+        <button data-funballs="1" data-i18n="menu.on">Açık ✨</button>
+      </div>
+      <button id="startBtn" class="big" data-i18n="menu.start">Maçı başlat ⚽</button>
+      </details>
+      <details class="help">
+        <summary data-i18n="help.title">Nasıl oynanır?</summary>
+        <ul data-i18n-list="help.items"></ul>
+      </details>
+      <footer class="rights-notice"><p data-i18n="legal.notice">© NiDu. Karakterlerin izinsiz kullanımı yasaktır. Tüm hakları saklıdır.</p><a href="./karakter-kullanim-kosullari.html" target="_blank" rel="noopener" data-i18n="legal.details">Karakter kullanım koşulları</a></footer>
+    </div>
+  </div>
+
+  <div id="hostAway" class="overlay hidden" role="status">
+    <div class="card small"><h1>⏸</h1><p data-i18n="net.hostAway">Ev sahibi oyundan ayrıldı. Dönmesi bekleniyor…</p></div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="card small">
+      <h1 data-i18n="pause.title">Mola ⏸</h1>
+      <button id="resumeBtn" class="big" data-i18n="pause.resume">Devam et</button>
+      <button id="helpBtn" class="ghost" data-i18n="pause.help">Kontrolleri öğren</button>
+      <button id="quitBtn" class="ghost" data-i18n="pause.quit">Menüye dön</button>
+    </div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="card small">
+      <h1 id="overTitle">Maç bitti!</h1>
+      <div id="overScore"></div>
+      <div id="overTeam"></div>
+      <div id="overSub"></div>
+      <button id="againBtn" class="big" data-i18n="over.again">Rövanş!</button>
+      <button id="menuBtn" class="ghost" data-i18n="over.menu">Menü</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/futbol/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NiDu Pinbol</title>
+  <meta name="description" content="NiDu Pinbol: NiDu karakterleriyle tarayıcıda oynanan 3B pinbol. 1, 2 veya 4 kişi.">
+  <meta name="theme-color" content="#0d0820">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NiDu">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="scores"></div>
+    <div id="ballinfo"></div>
+    <div class="hud-btns">
+      <button id="musicBtn" aria-label="Müziği aç/kapat">🎵</button>
+      <button id="mute" aria-label="Sesi aç/kapat">🔊</button>
+      <button id="pauseBtn" aria-label="Duraklat">⏸</button>
+    </div>
+    <div id="saveBadge">🛟 Top koruması</div>
+  </div>
+
+  <div id="msg"></div>
+  <div id="hint">
+    <span class="kb">Boşluk</span> basılı tut, bırak: <b>fırlat!</b>
+    <div class="powerwrap"><div id="power"></div></div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <!-- Ekranın sol/sağ yarısının tamamı paleti çalıştırır; alttaki büyük düğmeler nereye dokunulacağını gösterir -->
+    <div class="tzone l"><span class="tpad">◀ <b>SOL</b></span></div>
+    <div class="tzone r"><span class="tpad"><b>SAĞ</b> ▶</span></div>
+    <button id="plungeBtn">FIRLAT<br><small>basılı tut</small></button>
+  </div>
+
+  <div id="menu" class="overlay panel-left">
+    <div class="card">
+      <a class="back" href="./">🏠 Ana menü</a>
+      <h1><span class="t1">NiDu</span> <span class="t2">Pinbol</span></h1>
+      <div id="loadWrap"><div class="bar"><div id="loadBar"></div></div><span id="loadText">Karakterler yükleniyor…</span></div>
+
+      <h2>Kaç kişi oynayacak?</h2>
+      <div class="seg">
+        <button data-count="1">1 kişi</button>
+        <button data-count="2">2 kişi</button>
+        <button data-count="4">4 kişi</button>
+      </div>
+
+      <h2>Karakterini seç</h2>
+      <div id="playerRows"></div>
+
+      <h2>Kaç top?</h2>
+      <div class="seg">
+        <button data-balls="1">1 top <small>tek şans</small></button>
+        <button data-balls="3">3 top <small>klasik</small></button>
+        <button data-balls="5">5 top <small>uzun oyun</small></button>
+      </div>
+
+      <button id="startBtn" class="big">Başla ▶</button>
+      <div id="menuHigh"></div>
+      <details class="help">
+        <summary>Nasıl oynanır?</summary>
+        <ul>
+          <li><b>Sol palet:</b> Z, Sol Shift veya ←</li>
+          <li><b>Sağ palet:</b> M, Sağ Shift veya →</li>
+          <li><b>Fırlat:</b> Boşluk ya da ↓ (basılı tut, bırak)</li>
+          <li><b>Masayı salla:</b> ↑ · <b>Duraklat:</b> Esc</li>
+          <li>Tablette: ekranın sol/sağ yarısına dokun.</li>
+          <li>Çok oyunculu: oyuncular sırayla birer top atar.</li>
+          <li>Üç yıldız şeridini ya da üç sarı hedefi yak, puanın katlansın!</li>
+        </ul>
+      </details>
+      <footer class="rights-notice"><p data-i18n="legal.notice">© NiDu. Karakterlerin izinsiz kullanımı yasaktır. Tüm hakları saklıdır.</p><a href="./karakter-kullanim-kosullari.html" target="_blank" rel="noopener" data-i18n="legal.details">Karakter kullanım koşulları</a></footer>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="card small">
+      <h1>Mola ⏸</h1>
+      <button id="resumeBtn" class="big">Devam et</button>
+      <button id="quitBtn" class="ghost">Menüye dön</button>
+    </div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="card small">
+      <h1 id="overTitle">Oyun bitti!</h1>
+      <ol id="overList"></ol>
+      <div id="overHigh"></div>
+      <button id="againBtn" class="big">Tekrar oyna</button>
+      <button id="menuBtn" class="ghost">Menü</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
